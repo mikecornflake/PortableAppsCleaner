@@ -1,0 +1,109 @@
+object frmMain: TfrmMain
+  Left = 275
+  Height = 405
+  Top = 160
+  Width = 346
+  BorderIcons = [biSystemMenu, biMinimize]
+  Caption = 'PortableApps Cleaner'
+  ClientHeight = 405
+  ClientWidth = 346
+  Constraints.MinHeight = 290
+  Constraints.MinWidth = 210
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  LCLVersion = '1.9.0.0'
+  object Label1: TLabel
+    Left = 6
+    Height = 15
+    Top = 6
+    Width = 143
+    Caption = 'Root of PortableApps Drive'
+    ParentColor = False
+  end
+  object edtRootFolder: TDirectoryEdit
+    Left = 8
+    Height = 23
+    Top = 24
+    Width = 330
+    Directory = 'C:\Drives\USB_Key'
+    ShowHidden = False
+    ButtonWidth = 23
+    NumGlyphs = 1
+    Anchors = [akTop, akLeft, akRight]
+    MaxLength = 0
+    TabOrder = 0
+    Text = 'C:\Drives\USB_Key'
+  end
+  object Bevel1: TBevel
+    Left = 8
+    Height = 2
+    Top = 56
+    Width = 330
+    Anchors = [akTop, akLeft, akRight]
+    Shape = bsTopLine
+  end
+  object btnScan: TButton
+    Left = 9
+    Height = 25
+    Top = 64
+    Width = 51
+    Caption = 'Scan'
+    OnClick = btnScanClick
+    TabOrder = 1
+  end
+  object sbMain: TStatusBar
+    Left = 0
+    Height = 23
+    Top = 382
+    Width = 346
+    Panels = <>
+  end
+  object btnManageExclusions: TButton
+    Left = 64
+    Height = 25
+    Top = 64
+    Width = 110
+    Caption = 'Update Exclusions'
+    OnClick = btnManageExclusionsClick
+    TabOrder = 3
+  end
+  object lvFolders: TListView
+    Left = 6
+    Height = 282
+    Top = 96
+    Width = 332
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    Checkboxes = True
+    Columns = <    
+      item
+        Caption = 'Folder'
+        Width = 175
+      end    
+      item
+        Caption = 'Files'
+        Width = 75
+      end    
+      item
+        Alignment = taRightJustify
+        Caption = 'Size (Mb)'
+        Width = 75
+      end>
+    Items.LazData = {
+      3B00000001000000FFFFFFFFFFFFFFFFFFFFFFFF02000000050000004974656D
+      30050000004974656D31050000004974656D32FFFFFFFFFFFFFFFF
+    }
+    SortType = stBoth
+    TabOrder = 4
+    ViewStyle = vsReport
+    OnColumnClick = lvFoldersColumnClick
+  end
+  object btnClean: TButton
+    Left = 176
+    Height = 25
+    Top = 64
+    Width = 48
+    Caption = 'Clean'
+    OnClick = btnCleanClick
+    TabOrder = 5
+  end
+end
