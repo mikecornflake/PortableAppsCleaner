@@ -137,7 +137,7 @@
     </RunParams>
     <RequiredPackages Count="2">
       <Item1>
-        <PackageName Value="IM_units"/>
+        <PackageName Value="IM.units"/>
       </Item1>
       <Item2>
         <PackageName Value="LCL"/>
